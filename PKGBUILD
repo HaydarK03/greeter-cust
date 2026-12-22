@@ -55,12 +55,16 @@ source=(
   "noctalia-greeter::git+${_upstream_url}#branch=${_upstream_branch}"
   'noctalia-greeter-radova.patch'
   'radova-wallpaper-greeter.png'
+  'niri.kdl'
+  'sync.toml'
 )
 
 sha256sums=(
   'SKIP'
   'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
   'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
+  'SKIP'
+  'SKIP'
 )
 
 pkgver() {
@@ -103,21 +107,19 @@ package() {
     "${srcdir}/radova-wallpaper-greeter.png" \
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
-  # Install Radova greeter configuration template.
-  install -Dm644 /dev/stdin \
-    "${pkgdir}/usr/share/noctalia-greeter/radova-defaults/greeter.toml" <<'EOF'
-[appearance]
-hide_logo = true
-scheme = "Synced"
-EOF
+  # Install Radova greeter configuration.
+  install -Dm644 \
+    "${srcdir}/niri.kdl" \
+    "${pkgdir}/etc/greetd/niri.kdl"
 
-  # Install Radova sync configuration template.
-  install -Dm644 /dev/stdin \
-    "${pkgdir}/usr/share/noctalia-greeter/radova-defaults/sync.toml" <<'EOF'
-[appearance.wallpaper]
-path = "/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
-fill_mode = "crop"
-EOF
+  install -Dm644 \
+    "${srcdir}/config.toml" \
+    "${pkgdir}/etc/greetd/config.toml"
+
+  # Install Radova synchronized appearance configuration.
+  install -Dm644 \
+    "${srcdir}/sync.toml" \
+    "${pkgdir}/usr/share/noctalia-greeter/sync.toml"
 
   # Install greetd configuration example.
   install -Dm644 /dev/stdin \

@@ -8,5 +8,9 @@
 path = "/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 fill_mode = "crop"
 
+[appearance]
+hide_logo = true
+scheme = "Synced"
+
 [session]
 last = "Niri"
