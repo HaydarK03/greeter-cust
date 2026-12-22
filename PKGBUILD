@@ -1,4 +1,4 @@
-# Maintainer: Radova Core Team
+# Maintainer: Muhammad Haydar Ilham Kamil <kamil@radova.org> Radova Core Team
 # Upstream: https://github.com/noctalia-dev/noctalia-greeter
 
 pkgname=noctalia-greeter-radova
@@ -59,6 +59,9 @@ source=(
 sha256sums=('SKIP'
             'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
             'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326')
+
+validpgpkeys=('7581E1F575145315252F2351A256F49F490C30E1') # haydar private key
+
 
 pkgver() {
   cd "${srcdir}/noctalia-greeter"
