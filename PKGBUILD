@@ -2,7 +2,7 @@
 # Maintainer: Muhammad Haydar Ilham Kamil <kamil@radova.org> Radova Core Team
 # Upstream: https://github.com/noctalia-dev/noctalia-greeter
 
-pkgname=noctalia-greeter-radova
+pkgname=noctalia-greeter
 pkgver=1.r347.g35e9114
 pkgrel=1
 pkgdesc='Noctalia Greeter with Radova customizations'
@@ -105,10 +105,15 @@ package() {
     "${srcdir}/radova-wallpaper-greeter.png" \
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
+  # Install Radova greeter configuration.
+  install -Dm644 \
+    "${srcdir}/niri.kdl" \
+    "${pkgdir}/etc/greetd/niri.kdl"
+
   # Install Radova synchronized appearance configuration.
   install -Dm644 \
     "${srcdir}/sync.toml" \
-    "${pkgdir}/usr/share/noctalia-greeter/sync.toml"
+    "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
 
   # Install greetd configuration example.
   install -Dm644 /dev/stdin \
