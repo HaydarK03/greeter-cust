@@ -102,16 +102,6 @@ package() {
     "${srcdir}/radova-wallpaper-greeter.png" \
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
-  # Install Radova greeter state directory
-  install -dm755 \
-    "${pkgdir}/var/lib/noctalia-greeter"
-
-  # Install tmpfiles configuration
-  install -Dm644 /dev/stdin \
-    "${pkgdir}/usr/lib/tmpfiles.d/noctalia-greeter-radova.conf" <<'EOF'
-d /var/lib/noctalia-greeter 0755 root root -
-EOF
-
   # Install default greetd configuration example
   install -Dm644 /dev/stdin \
     "${pkgdir}/usr/share/noctalia-greeter/config.toml.example" <<'EOF'
