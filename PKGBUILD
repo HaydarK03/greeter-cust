@@ -1,3 +1,4 @@
+
 # Maintainer: Muhammad Haydar Ilham Kamil <kamil@radova.org> Radova Core Team
 # Upstream: https://github.com/noctalia-dev/noctalia-greeter
 
@@ -56,12 +57,11 @@ source=(
   'radova-wallpaper-greeter.png'
 )
 
-sha256sums=('SKIP'
-            'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
-            'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326')
-
-validpgpkeys=('7581E1F575145315252F2351A256F49F490C30E1') # haydar private key
-
+sha256sums=(
+  'SKIP'
+  'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
+  'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
+)
 
 pkgver() {
   cd "${srcdir}/noctalia-greeter"
@@ -94,16 +94,32 @@ check() {
 }
 
 package() {
-  # Install upstream application
+  # Install upstream application.
   DESTDIR="${pkgdir}" \
     meson install -C "${srcdir}/noctalia-greeter/build"
 
-  # Install Radova wallpaper
+  # Install Radova wallpaper.
   install -Dm644 \
     "${srcdir}/radova-wallpaper-greeter.png" \
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
-  # Install default greetd configuration example
+  # Install Radova greeter configuration template.
+  install -Dm644 /dev/stdin \
+    "${pkgdir}/usr/share/noctalia-greeter/radova-defaults/greeter.toml" <<'EOF'
+[appearance]
+hide_logo = true
+scheme = "Synced"
+EOF
+
+  # Install Radova sync configuration template.
+  install -Dm644 /dev/stdin \
+    "${pkgdir}/usr/share/noctalia-greeter/radova-defaults/sync.toml" <<'EOF'
+[appearance.wallpaper]
+path = "/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
+fill_mode = "crop"
+EOF
+
+  # Install greetd configuration example.
   install -Dm644 /dev/stdin \
     "${pkgdir}/usr/share/noctalia-greeter/config.toml.example" <<'EOF'
 [default_session]
@@ -111,7 +127,13 @@ command = "/usr/bin/noctalia-greeter-session"
 user = "greeter"
 EOF
 
-  # Install license
+  # Verify upstream tmpfiles configuration.
+  if [[ ! -f "${pkgdir}/usr/lib/tmpfiles.d/noctalia-greeter.conf" ]]; then
+    error "Upstream tmpfiles configuration is missing."
+    return 1
+  fi
+
+  # Install license.
   install -Dm644 \
     "${srcdir}/noctalia-greeter/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
