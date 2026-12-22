@@ -56,6 +56,7 @@ source=(
   'noctalia-greeter-radova.patch'
   'radova-wallpaper-greeter.png'
   'niri.kdl'
+  'config.toml'
   'sync.toml'
 )
 
@@ -63,6 +64,7 @@ sha256sums=(
   'SKIP'
   'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
   'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
+  'SKIP'
   'SKIP'
   'SKIP'
 )
