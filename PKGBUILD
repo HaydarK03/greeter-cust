@@ -1,4 +1,3 @@
-
 # Maintainer: Muhammad Haydar Ilham Kamil <kamil@radova.org> Radova Core Team
 # Upstream: https://github.com/noctalia-dev/noctalia-greeter
 
@@ -48,6 +47,10 @@ optdepends=(
   'polkit: authorization for appearance management'
 )
 
+backup=(
+  'etc/greetd/niri.kdl'
+)
+
 _upstream_url="${NOCTALIA_GREETER_UPSTREAM_URL:-https://github.com/noctalia-dev/noctalia-greeter.git}"
 _upstream_branch="${NOCTALIA_GREETER_BRANCH:-main}"
 
@@ -59,13 +62,11 @@ source=(
   'niri.kdl'
 )
 
-sha256sums=(
-  'SKIP'
-  'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
-  'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
-  'SKIP'
-  'SKIP'
-)
+sha256sums=('SKIP'
+            'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
+            'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
+            '36888dff74a98e45e495bf871d06215e3dfd29bb8fdb7ce3adda99545323d86c'
+            '4e249bdaed07b547317a6de600001b4e633ac95d1b77427e4eb7c0a0d3545102')
 
 pkgver() {
   cd "${srcdir}/noctalia-greeter"
@@ -113,17 +114,26 @@ package() {
     "${pkgdir}/etc/greetd/niri.kdl"
 
   # Install Radova synchronized appearance configuration.
+  # Simpan salinan referensi di /usr/share agar tidak bentrok dengan state /var/lib
+  # atau aturan systemd-tmpfiles saat upgrade.
   install -Dm644 \
     "${srcdir}/sync.toml" \
     "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
 
+  install -Dm644 \
+    "${srcdir}/sync.toml" \
+    "${pkgdir}/usr/share/noctalia-greeter/sync.toml"
+
   # Install greetd configuration example.
-  install -Dm644 /dev/stdin \
-    "${pkgdir}/usr/share/noctalia-greeter/config.toml.example" <<'EOF'
+  cat <<'EOF' > "${srcdir}/config.toml.example"
 [default_session]
 command = "/usr/bin/noctalia-greeter-session"
 user = "greeter"
 EOF
+
+  install -Dm644 \
+    "${srcdir}/config.toml.example" \
+    "${pkgdir}/usr/share/noctalia-greeter/config.toml.example"
 
   # Verify upstream tmpfiles configuration.
   if [[ ! -f "${pkgdir}/usr/lib/tmpfiles.d/noctalia-greeter.conf" ]]; then
