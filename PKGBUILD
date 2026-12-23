@@ -71,6 +71,7 @@ pkgver() {
 }
 
 prepare() {
+  echo "preparing ${_upstream}"
   cd "${srcdir}/noctalia-greeter"
 
   git apply --3way --whitespace=nowarn \
@@ -78,6 +79,7 @@ prepare() {
 }
 
 build() {
+  echo "building package"
   meson setup "${srcdir}/noctalia-greeter/build" \
     "${srcdir}/noctalia-greeter" \
     --prefix=/usr \
@@ -87,12 +89,14 @@ build() {
 }
 
 check() {
+  echo "start checking"
   meson test \
     -C "${srcdir}/noctalia-greeter/build" \
     --print-errorlogs
 }
 
 package() {
+  echo "package building"
   # Install upstream application.
   DESTDIR="${pkgdir}" \
     meson install -C "${srcdir}/noctalia-greeter/build"
@@ -103,12 +107,10 @@ package() {
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
 
-  # Install Radova synchronized appearance configuration.
-  # Simpan salinan referensi di /usr/share agar tidak bentrok dengan state /var/lib
-  # atau aturan systemd-tmpfiles saat upgrade.
-    install -dm750 "${pkgdir}/var/lib/noctalia-greeter"
-    install -Dm644 "${srcdir}/sync.toml" "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
-    chown -R greeter:greeter "${pkgdir}/var/lib/noctalia-greeter"
+  echo "Install Radova synchronized appearance configuration."
+  install -dm750 "${pkgdir}/var/lib/noctalia-greeter"
+  install -Dm644 "${srcdir}/sync.toml" "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
+  chown -R greeter:greeter "${pkgdir}/var/lib/noctalia-greeter"
 
   install -Dm644 \
     "${srcdir}/sync.toml" \
