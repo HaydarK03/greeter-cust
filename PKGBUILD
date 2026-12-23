@@ -47,10 +47,6 @@ optdepends=(
   'polkit: authorization for appearance management'
 )
 
-backup=(
-  'etc/greetd/niri.kdl'
-)
-
 _upstream_url="${NOCTALIA_GREETER_UPSTREAM_URL:-https://github.com/noctalia-dev/noctalia-greeter.git}"
 _upstream_branch="${NOCTALIA_GREETER_BRANCH:-main}"
 
@@ -59,14 +55,12 @@ source=(
   'noctalia-greeter-radova.patch'
   'radova-wallpaper-greeter.png'
   'sync.toml'
-  'niri.kdl'
 )
 
 sha256sums=('SKIP'
             'e342d42c2b934e8a4ca33e471291aa74cfb9262b4500ee2133f4af79ceca6541'
             'e6ebb39fb2f508c83ae224b3398c06c9689a6bc30a3a43036c4ece8235880326'
-            '36888dff74a98e45e495bf871d06215e3dfd29bb8fdb7ce3adda99545323d86c'
-            '4e249bdaed07b547317a6de600001b4e633ac95d1b77427e4eb7c0a0d3545102')
+            'd85ba7a8cddf8d25267f195e5c50cec5acb606f9e51875d7ddb5c4bdfdc80e87')
 
 pkgver() {
   cd "${srcdir}/noctalia-greeter"
@@ -108,10 +102,6 @@ package() {
     "${srcdir}/radova-wallpaper-greeter.png" \
     "${pkgdir}/usr/share/noctalia-greeter/radova-wallpaper-greeter.png"
 
-  # Install Radova greeter configuration.
-  install -Dm644 \
-    "${srcdir}/niri.kdl" \
-    "${pkgdir}/etc/greetd/niri.kdl"
 
   # Install Radova synchronized appearance configuration.
   # Simpan salinan referensi di /usr/share agar tidak bentrok dengan state /var/lib
