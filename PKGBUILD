@@ -116,9 +116,9 @@ package() {
   # Install Radova synchronized appearance configuration.
   # Simpan salinan referensi di /usr/share agar tidak bentrok dengan state /var/lib
   # atau aturan systemd-tmpfiles saat upgrade.
-  install -Dm644 \
-    "${srcdir}/sync.toml" \
-    "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
+    install -dm750 "${pkgdir}/var/lib/noctalia-greeter"
+    install -Dm644 "${srcdir}/sync.toml" "${pkgdir}/var/lib/noctalia-greeter/sync.toml"
+    chown -R greeter:greeter "${pkgdir}/var/lib/noctalia-greeter"
 
   install -Dm644 \
     "${srcdir}/sync.toml" \
